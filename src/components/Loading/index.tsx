@@ -1,6 +1,10 @@
 import "./style.sass";
 
-const Loading = ({ isEnd }) => {
+type LoadingProps = {
+	isEnd: boolean;
+};
+
+const Loading = ({ isEnd }: LoadingProps) => {
 	return (
 		<div className={`loading ${isEnd ? "end" : ""}`}>
 			<div className={`gooey ${isEnd ? "end" : ""}`}></div>
