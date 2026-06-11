@@ -3,11 +3,11 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import axios from "axios";
 
-import Loading from "./components/Loading";
-import Info from "./components/Info";
-import Gallery from "./components/Gallery";
-import Social from "./components/Social";
-import Footer from "./components/Footer";
+import Loading from "./components/Loading/index.tsx";
+import Info from "./components/Info/index.tsx";
+import Gallery from "./components/Gallery/index.tsx";
+import Social from "./components/Social/index.tsx";
+import Footer from "./components/Footer/index.tsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,8 +15,8 @@ function App() {
 	const [isEnd, setIsEnd] = useState(false);
 	const [isShowLoading, setIsShowLoading] = useState(true);
 
-	const isEndTimerRef = useRef(null);
-	const hideLoadingTimerRef = useRef(null);
+	const isEndTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+	const hideLoadingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
 	// 設定 vh 變數
 	useEffect(() => {
@@ -42,8 +42,12 @@ function App() {
 	// 清理 timeout
 	useEffect(() => {
 		return () => {
-			clearTimeout(isEndTimerRef.current);
-			clearTimeout(hideLoadingTimerRef.current);
+			if (isEndTimerRef.current) {
+				clearTimeout(isEndTimerRef.current);
+			}
+			if (hideLoadingTimerRef.current) {
+				clearTimeout(hideLoadingTimerRef.current);
+			}
 		};
 	}, []);
 
